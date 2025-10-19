@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Security Verification - Yapp Cloud</title>
+  <link rel="stylesheet" href="register.css" />
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom right, #e2e2e4, #f0eeee);
+      color: white;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .verify-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      padding: 40px 30px;
+      border-radius: 20px;
+      max-width: 400px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+      animation: fadeIn 0.8s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .logo {
+      width: 80px;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin-bottom: 10px;
+      color: #04850f;
+    }
+
+    p {
+      margin: 10px 0;
+      font-size: 0.95rem;
+      color: #010000;
+    }
+
+    .protection-box {
+      background: rgba(235, 231, 231, 0.08);
+      border-left: 5px solid #04850f;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 20px 0;
+      color: #040000;
+      font-size: 0.9rem;
+      text-align: left;
+    }
+
+    .protection-box strong {
+      display: block;
+      color: #04850f;
+      margin-bottom: 5px;
+    }
+
+    .verifying-box {
+      background: #fff;
+      padding: 12px 16px;
+      margin: 15px auto;
+      width: fit-content;
+      color: #000;
+      font-weight: bold;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.9rem;
+    }
+
+    .loader {
+      border: 4px solid rgba(255, 255, 255, 0.1);
+      border-top: 4px solid #04850f;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      margin: 15px auto;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 5px;
+      margin-top: 20px;
+      overflow: hidden;
+    }
+
+    .progress {
+      width: 80%;
+      height: 100%;
+      background: #04850f;
+      animation: progressLoad 2s ease-in-out infinite;
+    }
+
+    @keyframes progressLoad {
+      0% { width: 0%; }
+      100% { width: 80%; }
+    }
+
+    .footer {
+      color: #999;
+      font-size: 0.8rem;
+      margin-top: 15px;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="verify-container">
+    <img class="logo" src="img/logo.png" alt="YappCloud Logo" />
+    <h2>Security Verification</h2>
+    <p>We’re verifying the security of your connection before accessing the content.</p>
+
+    <div class="protection-box">
+      <strong>✔ Protection Enabled</strong>
+      This automated process helps protect our services and ensures a safe experience for all users.
+    </div>
+
+    <div class="verifying-box">
+      <span>Verifying...</span>
+      <img src="https://www.cloudflare.com/favicon.ico" alt="Cloudflare" style="height: 16px;" />
+    </div>
+
+    <div class="loader"></div>
+    <p style="color:#77f; font-size:0.9rem;">Verifying your browser...</p>
+
+    <div class="progress-bar">
+      <div class="progress"></div>
+    </div>
+
+    <div class="footer">
+      This process usually takes a few seconds.<br />
+      If you have JavaScript disabled, please enable it to continue.
+    </div>
+  </div>
+
+  <script>
+    // Simulate verification delay, then redirect
+    setTimeout(() => {
+      window.location.href = "log.html";
+    }, 3000);
+  </script>
+</body>
+</html>
